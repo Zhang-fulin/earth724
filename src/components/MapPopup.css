@@ -242,6 +242,23 @@
 .toggle-arrow-desktop { display: inline; }
 .toggle-arrow-mobile { display: none; }
 
+/* ── 装成独立应用后：避开刘海 / 圆角屏幕的安全区 ── */
+@media (display-mode: standalone) {
+    .news-sidebar {
+        top: calc(16px + env(safe-area-inset-top, 0px));
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .sidebar-toggle-btn {
+        right: calc(16px + env(safe-area-inset-right, 0px));
+    }
+
+    .sidebar-toggle-btn.open {
+        right: calc(352px + env(safe-area-inset-right, 0px));
+    }
+}
+
 /* ── Mobile ── */
 @media (max-width: 600px) {
     .toggle-arrow-desktop { display: none; }

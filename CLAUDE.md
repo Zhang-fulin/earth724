@@ -9,10 +9,19 @@ npm run dev        # start local dev server (Vite)
 npm run build      # type-check (tsc -b) then bundle
 npm run lint       # ESLint
 npm run preview    # preview production build locally
+npm run icons      # regenerate public/icons/* from public/icon.png
 npm run deploy     # deploy dist/ to GitHub Pages via gh-pages
 ```
 
 No test suite is configured.
+
+## PWA
+
+The site is installable as a standalone app. `vite-plugin-pwa` (generateSW + Workbox) generates `dist/sw.js` and `dist/manifest.webmanifest`; the manifest, precache and runtime-caching rules live in `vite.config.ts`.
+
+- Icons in `public/icons/` are generated from `public/icon.png` by `scripts/generate-pwa-icons.mjs` — re-run `npm run icons` after changing the source icon.
+- There is no in-page install button: users install through the browser's own UI (address-bar install icon / menu). The page UI is intentionally left untouched.
+- The Service Worker only registers in production builds (`devOptions.enabled: false`), so `npm run preview` is required to test installability locally.
 
 ## Architecture
 
