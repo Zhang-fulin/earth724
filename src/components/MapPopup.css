@@ -242,8 +242,8 @@
 .toggle-arrow-desktop { display: inline; }
 .toggle-arrow-mobile { display: none; }
 
-/* ── 装成独立应用后：避开刘海 / 圆角屏幕的安全区 ── */
-@media (display-mode: standalone) {
+/* ── 装成应用后（fullscreen / standalone）：避开刘海 / 圆角屏幕的安全区 ── */
+@media (display-mode: fullscreen), (display-mode: standalone) {
     .news-sidebar {
         top: calc(16px + env(safe-area-inset-top, 0px));
         right: calc(16px + env(safe-area-inset-right, 0px));
