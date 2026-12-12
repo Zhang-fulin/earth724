@@ -3,9 +3,11 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
+  /* 全站固定深色：color-scheme 必须锁成 dark，否则手机系统为浅色主题时
+     Android 会把底部系统导航栏（返回条区域）画成白色。 */
+  color-scheme: dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #000;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -54,15 +56,6 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}
+/* 原模板的浅色主题分支已删除：本应用是纯深色界面，
+   跟随系统浅色会把背景与系统栏变成白色，与设计不符。 */
+
