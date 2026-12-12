@@ -16,8 +16,8 @@ export default defineConfig({
       ],
       manifest: {
         id: '/',
-        name: 'EARTH724 · 地球新闻',
-        short_name: 'EARTH724',
+        name: '地球事',
+        short_name: '地球事',
         description: 'One Globe. Infinite News. 地点 · 时间 · 事件 = 新闻',
         lang: 'zh-CN',
         start_url: '/',
