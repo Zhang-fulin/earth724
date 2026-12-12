@@ -14,27 +14,10 @@ export default defineConfig({
         'icons/apple-touch-icon.png',
         'textures/stardust.png',
       ],
-      manifest: {
-        id: '/',
-        name: '地球事',
-        short_name: '地球事',
-        description: 'One Globe. Infinite News. 地点 · 时间 · 事件 = 新闻',
-        lang: 'zh-CN',
-        start_url: '/',
-        scope: '/',
-        display: 'standalone',
-        display_override: ['standalone', 'minimal-ui'],
-        orientation: 'any',
-        background_color: '#000000',
-        theme_color: '#000000',
-        categories: ['news', 'education'],
-        icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-          { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-        ],
-      },
+      // manifest 交给 public/manifest.webmanifest 静态文件管理（见该文件）。
+      // 不用插件生成，是因为插件会把它塞进 Service Worker 预缓存，
+      // 改名后旧 SW 仍会返回旧名字，手机上要等很久才生效。
+      manifest: false,
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
         // maplibre 的 chunk 体积较大，放宽预缓存体积上限
